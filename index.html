@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Ritesh Kumar Ojha — Software Developer & B.Tech CSE (AI & ML) student. Portfolio: Headliners, IntervAI, SevaSaathi. Co-author, PublicProof AI research paper (IRJMETS, DOI: 10.56726/IRJMETS103216). Python, Java, React, Node.js, MongoDB." />
+<link rel="icon" href="data:," />
+<title>Ritesh Kumar Ojha — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --bg:#f7f6f2;
+    --bg-2:#efede6;
+    --surface:#ffffff;
+    --surface-2:#fbfaf7;
+    --ink:#14161a;
+    --ink-2:#3c4149;
+    --muted:#6b7078;
+    --line:#e2ded2;
+    --line-strong:#cfc9b8;
+    --accent:#0e7a5f;
+    --accent-ink:#0a5c47;
+    --accent-soft:#e2f1ec;
+    --amber:#b45309;
+    --amber-soft:#fdf0dd;
+    --teal-deep:#0b3d31;
+    --chip:#f0eee6;
+    --shadow:0 1px 2px rgba(20,22,26,.05),0 12px 32px -12px rgba(20,22,26,.14);
+    --shadow-lg:0 2px 4px rgba(20,22,26,.06),0 24px 48px -16px rgba(20,22,26,.18);
+    --radius:18px;
+    --radius-sm:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e100f;
+      --bg-2:#131614;
+      --surface:#171a19;
+      --surface-2:#1b1f1e;
+      --ink:#f0efe9;
+      --ink-2:#c9cbc4;
+      --muted:#9aa098;
+      --line:#262b29;
+      --line-strong:#363d3a;
+      --accent:#34c79a;
+      --accent-ink:#5fd8b2;
+      --accent-soft:#122a23;
+      --amber:#e8a04c;
+      --amber-soft:#2b2013;
+      --teal-deep:#0e2a22;
+      --chip:#1e2321;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -12px rgba(0,0,0,.5);
+      --shadow-lg:0 2px 4px rgba(0,0,0,.35),0 24px 48px -16px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:"Bricolage Grotesque","Manrope",sans-serif;letter-spacing:-.01em;line-height:1.08;margin:0}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  a{color:var(--accent-ink)}
+  ::selection{background:var(--accent);color:#fff}
+  button,[role="button"]{min-height:44px}
+  a.chip-link, .nav-links a{min-height:36px}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+  .brand-mark{
+    width:38px;height:38px;border-radius:11px;flex:none;
+    background:var(--teal-deep);color:#e9f5f0;
+    display:grid;place-items:center;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .brand b{font-family:"Bricolage Grotesque",sans-serif;font-size:17px;font-weight:700;display:block;line-height:1.1}
+  .brand span{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .nav-links{display:flex;align-items:center;gap:4px}
+  .nav-links a{
+    color:var(--ink-2);text-decoration:none;font-weight:600;font-size:14.5px;
+    padding:8px 13px;border-radius:999px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{background:var(--chip);color:var(--ink)}
+  .nav-links a.active{background:var(--accent-soft);color:var(--accent-ink)}
+  .nav-cta{
+    background:var(--ink)!important;color:var(--bg)!important;margin-left:8px;
+  }
+  .nav-cta:hover{opacity:.88}
+  .menu-btn{
+    display:none;background:var(--surface);border:1px solid var(--line);border-radius:11px;
+    width:44px;height:44px;cursor:pointer;place-items:center;color:var(--ink);
+  }
+  @media (max-width:820px){
+    .menu-btn{display:grid}
+    .nav-links{
+      display:none;position:absolute;top:64px;left:0;right:0;
+      background:var(--bg);border-bottom:1px solid var(--line);
+      flex-direction:column;align-items:stretch;padding:12px 18px 18px;gap:2px;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:11px 13px;font-size:16px}
+    .nav-cta{margin-left:0;margin-top:8px;justify-content:center}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 0 8px;position:relative;overflow:hidden}
+  .hero-grid{
+    position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 90% 70% at 30% 0%,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 30% 0%,#000 30%,transparent 75%);
+  }
+  .hero-in{position:relative}
+  .status{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px 7px 10px;font-size:13.5px;font-weight:700;color:var(--ink-2);
+    box-shadow:var(--shadow);
+  }
+  .status .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .hero h1{font-size:clamp(44px,7.5vw,76px);font-weight:800;margin:26px 0 6px;max-width:12ch}
+  .hero h1 .accent{color:var(--accent)}
+  .hero-role{
+    font-family:"JetBrains Mono",monospace;font-size:clamp(14px,2.4vw,18px);
+    color:var(--ink-2);font-weight:500;margin:14px 0 0;
+  }
+  .hero-role .prompt{color:var(--accent);font-weight:600}
+  .hero p.lede{max-width:640px;font-size:18px;color:var(--ink-2);margin:20px 0 0}
+  .hero p.lede b{color:var(--ink)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    font-weight:700;font-size:15.5px;padding:13px 22px;border-radius:13px;
+    border:1px solid transparent;cursor:pointer;min-height:48px;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px -10px var(--accent)}
+  .btn-primary:hover{background:var(--accent-ink)}
+  .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--ink-2)}
+  .btn svg{width:18px;height:18px;flex:none}
+
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:48px 0 0;
+  }
+  .stat{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:18px 18px 14px;box-shadow:var(--shadow);
+  }
+  .stat b{font-family:"Bricolage Grotesque",sans-serif;font-size:30px;font-weight:800;display:block;line-height:1}
+  .stat span{font-size:13px;color:var(--muted);font-weight:600;display:block;margin-top:7px;line-height:1.4}
+  @media (max-width:820px){ .hero-stats{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:420px){ .hero-stats{grid-template-columns:1fr 1fr} .stat b{font-size:25px} }
+
+  /* ---------- Sections ---------- */
+  section{padding:72px 0 8px;scroll-margin-top:84px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px;flex-wrap:wrap}
+  .sec-num{font-family:"JetBrains Mono",monospace;color:var(--accent);font-weight:600;font-size:15px}
+  .sec-head h2{font-size:clamp(28px,4.5vw,38px);font-weight:800}
+  .sec-head p{width:100%;color:var(--muted);margin:2px 0 0;max-width:640px;font-size:16px}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+  @media (max-width:820px){ .about-grid{grid-template-columns:1fr} }
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);
+  }
+  .card p{margin:0 0 14px;color:var(--ink-2)}
+  .card p:last-child{margin-bottom:0}
+  .card p b{color:var(--ink)}
+  .fact-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .fact-list li{
+    display:flex;justify-content:space-between;gap:14px;padding:11px 0;
+    border-bottom:1px dashed var(--line);font-size:15px;
+  }
+  .fact-list li:last-child{border-bottom:none}
+  .fact-list .k{color:var(--muted);font-weight:600;flex:none}
+  .fact-list .v{font-weight:700;text-align:right}
+  .card h3.card-title{font-size:17px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+  .card h3.card-title svg{width:19px;height:19px;color:var(--accent)}
+
+  /* Skills */
+  .skill-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .skill-tab{
+    font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;
+    background:var(--surface);color:var(--ink-2);border:1px solid var(--line-strong);
+    padding:9px 18px;border-radius:999px;min-height:40px;
+  }
+  .skill-tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .skill-panel{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);
+  }
+  .skill-grid{display:flex;flex-wrap:wrap;gap:10px}
+  .skill{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--chip);border:1px solid var(--line);border-radius:11px;
+    padding:10px 15px;font-weight:700;font-size:15px;
+  }
+  .skill .lvl{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);padding:3px 8px;border-radius:999px}
+  .skill-note{margin:18px 0 0;color:var(--muted);font-size:14.5px}
+
+  /* Projects */
+  .projects{display:grid;gap:20px}
+  .project{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);overflow:hidden;
+    display:grid;grid-template-columns:300px 1fr;
+  }
+  @media (max-width:860px){ .project{grid-template-columns:1fr} }
+  .proj-visual{
+    position:relative;min-height:210px;padding:24px;color:#eef6f2;
+    display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+    overflow:hidden;
+  }
+  .proj-visual::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.5px);
+    background-size:18px 18px;opacity:.5;pointer-events:none;
+  }
+  .pv-1{background:linear-gradient(150deg,#123f34,#0b3d31 55%,#082a21)}
+  .pv-2{background:linear-gradient(150deg,#5b3410,#7a4413 55%,#4a2a0c)}
+  .pv-3{background:linear-gradient(150deg,#173d4d,#14424f 55%,#0d2f3a)}
+  .proj-visual .pv-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start}
+  .pv-badge{
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.06em;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+    padding:5px 11px;border-radius:999px;text-transform:uppercase;
+  }
+  .pv-icon{width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center}
+  .pv-icon svg{width:24px;height:24px}
+  .proj-visual h3{position:relative;z-index:1;font-size:30px;font-weight:800;color:#fff}
+  .proj-visual .pv-sub{position:relative;z-index:1;font-size:14px;color:rgba(255,255,255,.78);margin-top:5px;font-weight:500;line-height:1.5}
+  .proj-body{padding:26px 28px 24px}
+  .proj-body p{margin:0 0 14px;color:var(--ink-2);font-size:15.8px}
+  .proj-feats{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+  .proj-feats li{display:flex;gap:10px;font-size:15px;color:var(--ink-2);align-items:flex-start}
+  .proj-feats svg{width:17px;height:17px;flex:none;color:var(--accent);margin-top:4px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+  .tag{
+    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;
+    background:var(--chip);border:1px solid var(--line);color:var(--ink-2);
+    padding:5px 10px;border-radius:8px;
+  }
+  .proj-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .proj-link{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;
+    padding:10px 16px;border-radius:11px;min-height:42px;
+  }
+  .proj-link svg{width:17px;height:17px}
+  .proj-link.code{background:var(--ink);color:var(--bg)}
+  .proj-link.code:hover{opacity:.88}
+  .proj-link.plain{border:1px solid var(--line-strong);color:var(--ink);background:var(--surface-2)}
+  .proj-link.plain:hover{border-color:var(--ink-2)}
+
+  /* Timeline */
+  .timeline{position:relative;margin-left:8px;padding-left:30px;border-left:2px solid var(--line)}
+  .tl-item{position:relative;padding-bottom:34px}
+  .tl-item:last-child{padding-bottom:4px}
+  .tl-item::before{
+    content:"";position:absolute;left:-39px;top:5px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--accent);
+  }
+  .tl-item .when{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;color:var(--accent-ink);letter-spacing:.03em}
+  .tl-item h3{font-size:20px;font-weight:700;margin:5px 0 3px}
+  .tl-item .org{font-weight:700;color:var(--ink-2);font-size:15px}
+  .tl-item p{margin:8px 0 0;color:var(--muted);max-width:680px;font-size:15.5px}
+  .tl-score{
+    display:inline-block;margin-top:10px;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;
+    background:var(--amber-soft);color:var(--amber);padding:4px 11px;border-radius:999px;
+  }
+
+  /* Certificates */
+  .certs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:900px){ .certs{grid-template-columns:1fr} }
+  .cert{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;
+  }
+  .cert .cert-icon{
+    width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);
+    display:grid;place-items:center;
+  }
+  .cert .cert-icon svg{width:22px;height:22px}
+  .cert h3{font-size:18px;font-weight:700;line-height:1.3}
+  .cert .issuer{font-weight:700;font-size:14px;color:var(--ink-2)}
+  .cert p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+  .cert .cert-date{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);font-weight:500}
+
+  /* Publication */
+  .pub-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .pub-top{
+    background:linear-gradient(150deg,#123f34,#0b3d31 55%,#082a21);color:#eef6f2;
+    padding:24px 28px;position:relative;overflow:hidden;
+  }
+  .pub-top::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.5px);
+    background-size:18px 18px;opacity:.45;pointer-events:none;
+  }
+  .pub-top-in{position:relative;z-index:1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+  .pub-journal{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+  .pub-journal b{color:#fff;display:block;font-size:13px;margin-top:5px;text-transform:none;letter-spacing:0}
+  .pub-body{padding:28px}
+  @media (max-width:700px){ .pub-body{padding:22px} .pub-top{padding:22px} }
+  .pub-body h3{font-size:clamp(22px,3.2vw,30px);font-weight:800;line-height:1.18;max-width:820px}
+  .pub-authors{margin:14px 0 0;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+  .pub-authors b{color:var(--ink);background:var(--accent-soft);padding:2px 7px;border-radius:6px}
+  .pub-affil{color:var(--muted);font-size:14px;margin:6px 0 0}
+  .pub-abstract{color:var(--ink-2);font-size:15.8px;margin:18px 0 0;max-width:820px}
+  .pub-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 0}
+  @media (max-width:820px){ .pub-meta{grid-template-columns:repeat(2,1fr)} }
+  .pub-meta-item{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+  .pub-meta-item b{font-family:"Bricolage Grotesque",sans-serif;font-size:19px;font-weight:800;display:block;line-height:1.1}
+  .pub-meta-item span{font-size:12.5px;color:var(--muted);font-weight:600;display:block;margin-top:5px;line-height:1.4}
+  .pub-doi{
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px;
+    background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  }
+  .pub-doi .doi-label{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .pub-doi .doi-value{font-family:"JetBrains Mono",monospace;font-size:13.5px;font-weight:600;color:var(--ink);word-break:break-all}
+
+  /* Contact */
+  .contact-band{
+    background:var(--teal-deep);border-radius:24px;padding:44px 40px;color:#eaf5f1;
+    position:relative;overflow:hidden;
+  }
+  .contact-band::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.5px);
+    background-size:20px 20px;opacity:.45;pointer-events:none;
+  }
+  .contact-band h2{color:#fff;font-size:clamp(28px,4.5vw,40px);font-weight:800;position:relative;z-index:1}
+  .contact-band p{color:rgba(255,255,255,.8);max-width:560px;position:relative;z-index:1;margin:12px 0 0}
+  .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px;position:relative;z-index:1}
+  @media (max-width:700px){ .contact-grid{grid-template-columns:1fr} .contact-band{padding:34px 24px} }
+  .contact-item{
+    display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    border-radius:14px;padding:15px 17px;min-height:60px;
+  }
+  .contact-item:hover{background:rgba(255,255,255,.14)}
+  .contact-item svg{width:21px;height:21px;flex:none;opacity:.9}
+  .contact-item .ci-k{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.65);font-weight:700;display:block;line-height:1.2}
+  .contact-item .ci-v{font-weight:700;font-size:15.5px;display:block;word-break:break-all}
+  .copy-btn{
+    margin-left:auto;flex:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+    color:#fff;border-radius:9px;padding:7px 12px;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer;min-height:36px;
+  }
+  .copy-btn:hover{background:rgba(255,255,255,.22)}
+
+  footer{padding:56px 0 40px;margin-top:72px;border-top:1px solid var(--line)}
+  .foot-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  footer p{margin:0;color:var(--muted);font-size:14px}
+  .foot-links{display:flex;gap:6px;flex-wrap:wrap}
+  .foot-links a{color:var(--ink-2);text-decoration:none;font-weight:600;font-size:14px;padding:8px 11px;border-radius:8px;display:inline-flex;align-items:center;min-height:36px}
+  .foot-links a:hover{background:var(--chip);color:var(--ink)}
+
+  /* Entrance — content is never hidden waiting for JS. When the observer
+     adds .in, a soft rise animation plays once; before that (and with JS
+     off) everything is simply visible. */
+  .reveal.in{animation:rise .65s cubic-bezier(.22,.8,.32,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){
+    .reveal.in{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Ritesh Kumar Ojha — home">
+      <span class="brand-mark">RO</span>
+      <span><b>Ritesh Kumar Ojha</b><span>Software Developer</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#publication">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#education">Education</a>
+      <a href="#contact" class="nav-cta">Hire Me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <span class="status"><span class="dot" aria-hidden="true"></span> Open to internships &amp; SDE roles · Lucknow, India</span>
+      <h1>Ritesh Kumar <span class="accent">Ojha</span></h1>
+      <p class="hero-role"><span class="prompt">&gt;</span> software_developer — python · java · react · node · ai/ml</p>
+      <p class="lede">Final-year <b>B.Tech CSE (AI &amp; ML)</b> student who builds things end-to-end — a live news aggregator, an <b>AI mock-interview platform</b>, and a full-stack <b>local services marketplace</b>. I like shipping real products, not just tutorials.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          View My Projects
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/riteshkumar8969071068-beep" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 1.695.42.42.81 1.245.81 2.505 0 1.815-.015 3.285-.015 3.735 0 .315.21.69.825.57A12.02 12.02 0 0 0 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ritesh-kumar-ojha-028b1b291" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn btn-ghost" href="mailto:riteshk3227@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          Email Me
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><b>3</b><span>Full projects built &amp; on GitHub</span></div>
+        <div class="stat"><b>1</b><span>Published research paper — IRJMETS, Oct 2026</span></div>
+        <div class="stat"><b>1</b><span>AI internship — CodSoft, Oct 2024</span></div>
+        <div class="stat"><b>3</b><span>Certifications in AI &amp; GenAI</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">01</span><h2>About Me</h2></div>
+      <div class="about-grid">
+        <div class="card reveal">
+          <p>I'm a final-year <b>B.Tech student in Computer Science (AI &amp; ML)</b> at R.R. Institution of Modern Technology, Lucknow (AKTU). My core stack is <b>Python and Java</b> for problem-solving, and the <b>MERN stack</b> — React, Node.js, Express, MongoDB — for building products.</p>
+          <p>My projects cover three different worlds: <b>Headliners</b>, a news aggregator pulling live data from three APIs; <b>IntervAI</b>, an AI mock-interview platform with voice answers and an honest feedback report; and <b>SevaSaathi</b>, a full-stack marketplace for booking local services with live dispatch simulation and a Gemini-powered assistant.</p>
+          <p>Alongside development, I've completed an <b>AI internship at CodSoft</b> and certifications in LLMs and Generative AI. I'm also a <b>co-author of PublicProof AI</b>, a published research paper on multimodal claim verification in IRJMETS (Oct 2026). I also have a content-writing background, which makes me careful about how software reads to the person using it.</p>
+        </div>
+        <div class="card reveal">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+            Quick Facts
+          </h3>
+          <ul class="fact-list">
+            <li><span class="k">Location</span><span class="v">Lucknow, India</span></li>
+            <li><span class="k">Degree</span><span class="v">B.Tech CSE (AI &amp; ML)</span></li>
+            <li><span class="k">College</span><span class="v">RRIMT, AKTU</span></li>
+            <li><span class="k">Batch</span><span class="v">2023 – 2027</span></li>
+            <li><span class="k">Focus</span><span class="v">SDE · Full-Stack · AI</span></li>
+            <li><span class="k">LeetCode</span><span class="v">oDGIBMJpa</span></li>
+            <li><span class="k">HackerRank</span><span class="v">riteshkumar89691</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">02</span><h2>Skills</h2>
+        <p>Tap a category — everything listed here is something I've actually used in a project, internship, or coursework.</p>
+      </div>
+      <div class="reveal">
+        <div class="skill-tabs" role="tablist" aria-label="Skill categories">
+          <button class="skill-tab" role="tab" aria-selected="true" data-panel="lang">Languages</button>
+          <button class="skill-tab" role="tab" aria-selected="false" data-panel="web">Web Development</button>
+          <button class="skill-tab" role="tab" aria-selected="false" data-panel="ai">AI &amp; Data</button>
+          <button class="skill-tab" role="tab" aria-selected="false" data-panel="tools">Tools</button>
+        </div>
+        <div class="skill-panel" id="skillPanel" role="tabpanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">03</span><h2>Projects</h2>
+        <p>Three complete builds — each one solves a different problem, with a different stack.</p>
+      </div>
+      <div class="projects">
+
+        <!-- IntervAI -->
+        <article class="project reveal">
+          <div class="proj-visual pv-1">
+            <div class="pv-top">
+              <span class="pv-badge">Final Year Project</span>
+              <span class="pv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span>
+            </div>
+            <div>
+              <h3>IntervAI</h3>
+              <p class="pv-sub">AI mock-interview platform with a virtual HR, voice answers &amp; honest feedback</p>
+            </div>
+          </div>
+          <div class="proj-body">
+            <p>A video-call style interview simulator. Pick a role, answer by voice or typing, and get scored live — then receive a detailed report with your weakest answers, filler-word count, grammar checks, concept coverage, and a step-by-step prep plan.</p>
+            <ul class="proj-feats">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>3 roles — SDE, Data Analyst, HR — with a 34-question bank and random draw per session</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Voice questions (TTS) + mic answers (Speech Recognition), live camera tile, speaking HR avatar</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Heuristic evaluator + feedback engine: top rejection reasons, topics to revise, prep plan</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">JavaScript</span><span class="tag">Web Speech API</span><span class="tag">getUserMedia</span><span class="tag">HTML / CSS</span>
+            </div>
+            <div class="proj-links">
+              <a class="proj-link code" href="https://github.com/riteshkumar8969071068-beep/ai-mock-interview-platform" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 1.695.42.42.81 1.245.81 2.505 0 1.815-.015 3.285-.015 3.735 0 .315.21.69.825.57A12.02 12.02 0 0 0 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                View Code
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- SevaSaathi -->
+        <article class="project reveal">
+          <div class="proj-visual pv-3">
+            <div class="pv-top">
+              <span class="pv-badge">Full-Stack · MERN + AI</span>
+              <span class="pv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            </div>
+            <div>
+              <h3>SevaSaathi</h3>
+              <p class="pv-sub">India's smart local services marketplace — trusted experts at your doorstep</p>
+            </div>
+          </div>
+          <div class="proj-body">
+            <p>A complete marketplace for booking local experts — plumbers, electricians and more — with three separate dashboards for customers, providers, and admins, plus JWT auth with email OTP and Google Sign-In.</p>
+            <ul class="proj-feats">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Direct, emergency &amp; broadcast bookings with a 5-stage live GPS dispatch simulator</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>"AI Mitra" chatbot (Google Gemini) that diagnoses the issue before you book</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Secure backend: JWT + bcrypt, file uploads, email notifications, Google Maps integration</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">React 19</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">Tailwind CSS</span><span class="tag">Gemini AI</span><span class="tag">JWT</span>
+            </div>
+            <div class="proj-links">
+              <a class="proj-link code" href="https://github.com/riteshkumar8969071068-beep" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 1.695.42.42.81 1.245.81 2.505 0 1.815-.015 3.285-.015 3.735 0 .315.21.69.825.57A12.02 12.02 0 0 0 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                GitHub Profile
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Headliners -->
+        <article class="project reveal">
+          <div class="proj-visual pv-2">
+            <div class="pv-top">
+              <span class="pv-badge">Frontend · Live APIs</span>
+              <span class="pv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg></span>
+            </div>
+            <div>
+              <h3>Headliners</h3>
+              <p class="pv-sub">News aggregator — headlines, video news &amp; live cricket in one place</p>
+            </div>
+          </div>
+          <div class="proj-body">
+            <p>A single-page news hub that combines three live APIs: top headlines with search and five categories, embedded video news, and a live cricket scores sidebar that sorts matches live-first and refreshes automatically.</p>
+            <ul class="proj-feats">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>GNews API — search + Technology, Sports, Health, Business, Entertainment</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>YouTube Data API v3 — six embedded video news stories</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>CricAPI live scores sidebar + voice search in en-IN via Web Speech API</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">REST APIs</span><span class="tag">Web Speech API</span>
+            </div>
+            <div class="proj-links">
+              <a class="proj-link code" href="https://github.com/riteshkumar8969071068-beep/Headliners" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 1.695.42.42.81 1.245.81 2.505 0 1.815-.015 3.285-.015 3.735 0 .315.21.69.825.57A12.02 12.02 0 0 0 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                View Code
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PUBLICATION ============ -->
+  <section id="publication">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">04</span><h2>Research Paper</h2>
+        <p>Published research — peer-reviewed and open access, with a verifiable DOI.</p>
+      </div>
+      <article class="pub-card reveal">
+        <div class="pub-top">
+          <div class="pub-top-in">
+            <div class="pub-journal">International Research Journal of Modernization in Engineering Technology &amp; Science<b>IRJMETS · Peer-Reviewed · Open Access · Fully Refereed</b></div>
+            <span class="pv-badge">Published · Oct 2026</span>
+          </div>
+        </div>
+        <div class="pub-body">
+          <h3>PublicProof AI: A Multimodal Claim–Evidence Consistency Analysis Framework for Explainable Information Verification</h3>
+          <p class="pub-authors">Suraj Kumar Singh, Sambhavi Kumari, Aparna Shukla, <b>Ritesh Kumar Ojha</b>, Neha Singh</p>
+          <p class="pub-affil">Department of Computer Science and Engineering (AI &amp; ML), R.R. Group of Institutions, Lucknow, India</p>
+          <p class="pub-abstract">PublicProof AI tackles multimodal misinformation — where a text claim is paired with an image or other visual evidence. Instead of a simple true/false label, the framework decomposes a claim into factual components and checks each one against textual and visual evidence, explicitly representing supported, contradicted, partially supported, and insufficient-evidence cases along with uncertainty. Experiments on the MOCHEG dataset show why component-level evidence sufficiency matters for explainable verification.</p>
+          <div class="pub-meta">
+            <div class="pub-meta-item"><b>Vol. 08 · Issue 10</b><span>October 2026 · e-ISSN: 2582-5208</span></div>
+            <div class="pub-meta-item"><b>8.17</b><span>Journal Impact Factor</span></div>
+            <div class="pub-meta-item"><b>11,669</b><span>MOCHEG samples studied · 5,074 multimodal</span></div>
+            <div class="pub-meta-item"><b>62.47%</b><span>TF-IDF + Logistic Regression baseline accuracy</span></div>
+          </div>
+          <div class="tags" style="margin-top:20px;margin-bottom:0">
+            <span class="tag">Multimodal Fact-Checking</span><span class="tag">Claim Verification</span><span class="tag">Evidence Sufficiency</span><span class="tag">Uncertainty Analysis</span><span class="tag">Explainable AI</span><span class="tag">CLIP</span>
+          </div>
+          <div class="pub-doi">
+            <span><span class="doi-label">DOI</span><br /><span class="doi-value">10.56726/IRJMETS103216</span></span>
+            <a class="proj-link code" style="margin-left:auto" href="https://www.doi.org/10.56726/IRJMETS103216" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              Read Paper (DOI)
+            </a>
+            <a class="proj-link plain" href="https://www.irjmets.com" target="_blank" rel="noopener">Journal Website</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">05</span><h2>Experience</h2></div>
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <span class="when">OCT 2024 · 4 WEEKS · VIRTUAL</span>
+          <h3>Artificial Intelligence Intern</h3>
+          <div class="org">CodSoft</div>
+          <p>Completed a 4-week virtual internship in Artificial Intelligence (1 Oct – 31 Oct 2024), working on AI fundamentals and hands-on tasks. Certificate issued 8 Nov 2024.</p>
+          <span class="tl-score">Certificate ID: dfe3a7a</span>
+        </div>
+        <div class="tl-item">
+          <span class="when">CONTENT · WRITING</span>
+          <h3>Content Writer</h3>
+          <div class="org">Freelance / Background</div>
+          <p>Content-writing experience alongside engineering studies — research, drafting, and editing. It sharpened the communication skills I now use in documentation, project reports, and presentations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CERTIFICATES ============ -->
+  <section id="certificates">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">06</span><h2>Certifications</h2></div>
+      <div class="certs">
+        <div class="cert reveal">
+          <span class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span>
+          <h3>LLM for Young Developers — Foundational Course</h3>
+          <div class="issuer">INDIAai · Meta · AICTE · Nasscom FutureSkills Prime</div>
+          <p>Certificate of Participation covering large language model foundations for developers.</p>
+          <span class="cert-date">ISSUED · 03 JUL 2026</span>
+        </div>
+        <div class="cert reveal">
+          <span class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/><path d="M9 20h6"/><path d="M10 22h4"/></svg></span>
+          <h3>Introduction to Generative AI</h3>
+          <div class="issuer">Google Cloud · Simplilearn SkillUp</div>
+          <p>Declaration of Completion for the Generative AI introduction program. Certificate code 8884670.</p>
+          <span class="cert-date">COMPLETED · 30 AUG 2025</span>
+        </div>
+        <div class="cert reveal">
+          <span class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="m8 21 4-3 4 3"/></svg></span>
+          <h3>Artificial Intelligence — Virtual Internship</h3>
+          <div class="issuer">CodSoft</div>
+          <p>Four-week AI internship certificate, covering applied AI tasks and project work.</p>
+          <span class="cert-date">OCT 2024 · CERT. 08 NOV 2024</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">07</span><h2>Education</h2></div>
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <span class="when">2023 — PRESENT</span>
+          <h3>B.Tech — Computer Science (AI &amp; ML)</h3>
+          <div class="org">R.R. Institution of Modern Technology · AKTU, Lucknow</div>
+          <p>Final-year undergraduate in Computer Science with specialisation in Artificial Intelligence &amp; Machine Learning.</p>
+          <span class="tl-score">Aggregate · 73%</span>
+        </div>
+        <div class="tl-item">
+          <span class="when">2021</span>
+          <h3>Intermediate (Class XII)</h3>
+          <div class="org">Mangal Singh Sr. Sec. School, Gopalganj, Bihar · BSEB</div>
+          <span class="tl-score">Score · 58%</span>
+        </div>
+        <div class="tl-item">
+          <span class="when">2019</span>
+          <h3>High School (Class X)</h3>
+          <div class="org">Mangal Singh High School, Gopalganj, Bihar · BSEB</div>
+          <span class="tl-score">Score · 67%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-band reveal">
+        <h2>Let's build something together.</h2>
+        <p>I'm looking for SDE internships and entry-level software roles. The fastest way to reach me is email — I reply within a day.</p>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <span><span class="ci-k">Email</span><span class="ci-v">riteshk3227@gmail.com</span></span>
+            <button class="copy-btn" id="copyEmail" type="button">Copy</button>
+          </div>
+          <a class="contact-item" href="tel:+919263751190">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span><span class="ci-k">Phone</span><span class="ci-v">+91 92637 51190</span></span>
+          </a>
+          <a class="contact-item" href="https://www.linkedin.com/in/ritesh-kumar-ojha-028b1b291" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            <span><span class="ci-k">LinkedIn</span><span class="ci-v">ritesh-kumar-ojha</span></span>
+          </a>
+          <a class="contact-item" href="https://github.com/riteshkumar8969071068-beep" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 1.695.42.42.81 1.245.81 2.505 0 1.815-.015 3.285-.015 3.735 0 .315.21.69.825.57A12.02 12.02 0 0 0 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            <span><span class="ci-k">GitHub</span><span class="ci-v">riteshkumar8969071068-beep</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <p>© 2026 Ritesh Kumar Ojha · Lucknow, India · Built with HTML, CSS &amp; JavaScript</p>
+    <div class="foot-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#publication">Research</a>
+      <a href="#contact">Contact</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ---------- Skills data & tabs ---------- */
+  var SKILLS = {
+    lang: {
+      items: [
+        ["Python", "Core"], ["Java", "Core"], ["JavaScript", "Core"],
+        ["HTML5", ""], ["CSS3", ""], ["SQL", ""]
+      ],
+      note: "Python is my first language — used for IntervAI's Flask backend, the heuristic answer evaluator, and everyday problem-solving. Java for DSA and OOP coursework."
+    },
+    web: {
+      items: [
+        ["React 19", "Core"], ["Node.js", "Core"], ["Express", ""],
+        ["MongoDB / Mongoose", ""], ["Flask", ""], ["Spring Boot", ""],
+        ["Tailwind CSS", ""], ["Vite", ""], ["REST APIs", ""], ["JWT Auth", ""]
+      ],
+      note: "Full-stack MERN from SevaSaathi (React 19 + Express + MongoDB), Flask from IntervAI, and three live third-party APIs wired into Headliners."
+    },
+    ai: {
+      items: [
+        ["Prompt Engineering", "Core"], ["Google Gemini API", ""], ["LLM Fundamentals", ""],
+        ["Generative AI", ""], ["Excel", ""], ["Power BI", ""]
+      ],
+      note: "Certified in LLM foundations (INDIAai × Meta) and Generative AI (Google Cloud). SevaSaathi's AI Mitra chatbot runs on the Gemini API."
+    },
+    tools: {
+      items: [
+        ["Git & GitHub", "Core"], ["VS Code", ""], ["Postman", ""],
+        ["MongoDB Atlas", ""], ["Render", ""], ["npm", ""]
+      ],
+      note: "All three projects live on GitHub. SevaSaathi is structured to deploy on Render with environment-based API keys."
+    }
+  };
+
+  var panel = document.getElementById('skillPanel');
+  function renderSkills(key){
+    var data = SKILLS[key];
+    var html = '<div class="skill-grid">';
+    data.items.forEach(function(pair){
+      html += '<span class="skill">' + pair[0] + (pair[1] ? '<span class="lvl">' + pair[1] + '</span>' : '') + '</span>';
+    });
+    html += '</div><p class="skill-note">' + data.note + '</p>';
+    panel.innerHTML = html;
+  }
+  renderSkills('lang');
+
+  var tabs = document.querySelectorAll('.skill-tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      renderSkills(tab.getAttribute('data-panel'));
+    });
+  });
+
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* ---------- Copy email ---------- */
+  var copyBtn = document.getElementById('copyEmail');
+  copyBtn.addEventListener('click', function(){
+    var email = 'riteshk3227@gmail.com';
+    function done(){
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(function(){ copyBtn.textContent = 'Copy'; }, 2000);
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = email;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'absolute';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch (err) { copyBtn.textContent = email; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* ---------- Entrance animation (content is visible with or without it) ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px 200px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- Active nav link ---------- */
+  var sections = ['about','skills','projects','publication','experience','certificates','education','contact'];
+  var navMap = {};
+  navLinks.querySelectorAll('a').forEach(function(a){
+    var href = a.getAttribute('href');
+    if (href && href.charAt(0) === '#') navMap[href.slice(1)] = a;
+  });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          Object.keys(navMap).forEach(function(k){ navMap[k].classList.remove('active'); });
+          var link = navMap[e.target.id];
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) spy.observe(el);
+    });
+  }
+</script>
+</body>
+</html>
